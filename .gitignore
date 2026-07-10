@@ -1,0 +1,13 @@
+# temp diagnostic/screenshot artifacts
+_*.png
+_*.html
+_appcheck.js
+_marker
+raw/_*.json
+
+# node
+node_modules/
+
+# os
+Thumbs.db
+.DS_Store
