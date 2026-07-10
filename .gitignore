@@ -1,6 +1,8 @@
 # temp diagnostic/screenshot artifacts
 _*.png
 _*.html
+# saved player exports
+my-dressup*.png
 _appcheck.js
 _marker
 raw/_*.json
