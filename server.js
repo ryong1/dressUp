@@ -3,7 +3,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
-const PORT = 4000;
+// Render (and most hosts) inject the port via env; fall back to 4000 locally.
+const PORT = process.env.PORT || 4000;
+const HOST = '0.0.0.0';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -25,4 +27,4 @@ http.createServer((req, res) => {
     });
     res.end(data);
   });
-}).listen(PORT, () => console.log(`Dress-up game running at http://localhost:${PORT}`));
+}).listen(PORT, HOST, () => console.log(`Dress-up game running on ${HOST}:${PORT}`));
