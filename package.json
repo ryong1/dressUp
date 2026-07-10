@@ -1,0 +1,12 @@
+{
+  "name": "dressup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gyaru/Y2K dress-up game (static SVG, no dependencies)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
