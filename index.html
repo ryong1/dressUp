@@ -277,7 +277,9 @@ function composeSVG(opts){
     const it = findItem(layer, id);
     if(!it) continue;
     // garments get a soft drop-shadow so they lift off the body (2.5D depth)
-    fig += '<g filter="url(#pop)">'+it.svg+'</g>';
+    // tops sit 2px higher for a cleaner shoulder fit
+    const shift = (layer==='top') ? ' transform="translate(0,-2)"' : '';
+    fig += '<g'+shift+' filter="url(#pop)">'+it.svg+'</g>';
   }
   return DEFS
     + (bg ? '<g>'+bg.svg+'</g>' : '')
