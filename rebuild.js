@@ -14,7 +14,7 @@ function clean(s){
     // fix stray space inside hex color like #ff9 eb -> #ff9eb
     .replace(/(fill|stroke)=(["'])#([0-9a-fA-F]{1,2})\s+([0-9a-fA-F]+)\2/g,'$1=$2#$3$4$2');
 }
-function cleanItems(items){ return items.map(it=>({id:it.id,name:it.name,svg:clean(it.svg)})); }
+function cleanItems(items){ return items.map(it=>{ const o={id:it.id,name:it.name,svg:clean(it.svg)}; if(it.group) o.group=it.group; return o; }); }
 
 // base body + underwear (posed fashion figure) from raw/base.json
 const bj = loadJSON(DIR+'/raw/base.json');
